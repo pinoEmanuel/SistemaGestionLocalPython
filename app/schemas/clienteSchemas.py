@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 from typing import Optional
 
 class ClienteBase(BaseModel):
@@ -9,7 +9,13 @@ class ClienteBase(BaseModel):
     activo: bool = True
 
 class ClienteCreate(ClienteBase):
-    usuarioId: int
+    nombre: str
+    apellido: str
+    dni: int
+    telefono: str | None = None
+
+    email: EmailStr
+    password: str
 
 class ClienteRead(ClienteBase):
     id: int

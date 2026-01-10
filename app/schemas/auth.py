@@ -1,8 +1,8 @@
 from pydantic import BaseModel, EmailStr
 
 class Token(BaseModel):
-    accessToken: str
-    tokenType: str = "bearer"
+    access_token: str
+    token_type: str
 
 class LoginRequest(BaseModel):
     email: EmailStr

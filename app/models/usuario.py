@@ -17,4 +17,7 @@ class Usuario(Base):
     rol = Column(String, nullable=False)
     activo = Column(Boolean, default=True)
 
+    cliente = relationship("Cliente", back_populates="usuario", uselist=False)
+    empleado = relationship("Empleado", back_populates="usuario", uselist=False)
+
     

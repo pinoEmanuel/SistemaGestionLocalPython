@@ -14,6 +14,6 @@ class Cliente(Base):
     activo = Column(Boolean, default=True)
 
     usuarioId = Column(Integer, ForeignKey("usuarios.id"), unique=True)
-    usuario = relationship("Usuario", backref="cliente")
+    usuario = relationship("Usuario", back_populates="cliente")
 
     ordenes = relationship("Orden", back_populates="cliente")

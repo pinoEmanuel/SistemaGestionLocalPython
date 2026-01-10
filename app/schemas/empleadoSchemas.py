@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 from typing import Optional
 
 class EmpleadoBase(BaseModel):
@@ -10,7 +10,12 @@ class EmpleadoBase(BaseModel):
 
 
 class EmpleadoCreate(EmpleadoBase):
-    usuario_id: int
+    nombre: str
+    apellido: str
+    telefono: str | None = None
+
+    email: EmailStr
+    password: str
 
 
 class EmpleadoRead(EmpleadoBase):

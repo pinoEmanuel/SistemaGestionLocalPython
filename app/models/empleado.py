@@ -13,6 +13,6 @@ class Empleado(Base):
     activo = Column(Boolean, default=True)
 
     usuarioId = Column(Integer, ForeignKey("usuarios.id"), unique=True)
-    usuario = relationship("Usuario", backref="empleado")
+    usuario = relationship("Usuario", back_populates="empleado")
 
     ordenes = relationship("Orden", back_populates="empleado")
